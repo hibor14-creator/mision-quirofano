@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Misión Quirófano - Seguridad Clínica&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in { animation: fadeIn 0.5s ease-in; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-teal-100 min-h-screen flex items-center justify-center p-4"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="game-container" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-8 md:p-12 text-center fade-in"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="screen-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-6xl mb-6"&gt;👩‍⚕️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-3xl font-extrabold text-teal-800 mb-2"&gt;Misión Quirófano&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 mb-8 text-lg"&gt;¡Hola! Soy la &lt;strong&gt;Enfermera Play&lt;/strong&gt;.&lt;br&gt;¿Me ayudas a preparar el pabellón?&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="player-name" placeholder="Escribe tu nombre aquí..."<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="w-full px-4 py-3 border-2 border-teal-200 rounded-lg focus:outline-none focus:border-teal-500 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="startGame()"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-xl transition-all transform hover:scale-105 shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Entrar a Pabellón</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="screen-quiz" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-sm text-gray-500 uppercase tracking-wider font-bold"&gt;Puntuación&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="score-display" class="text-2xl font-black text-teal-600"&gt;100&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="status-emoji" class="text-5xl"&gt;😊&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-sm text-gray-500 uppercase tracking-wider font-bold"&gt;Pregunta&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="question-count" class="text-2xl font-black text-blue-600"&gt;1/10&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-blue-50 p-6 rounded-xl mb-8 border-l-4 border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 id="question-text" class="text-xl font-semibold text-gray-800"&gt;Cargando pregunta...&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="options-container" class="grid grid-cols-1 gap-4 text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="screen-result" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="final-emoji" class="text-7xl mb-4"&gt;🎉&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 id="final-status-text" class="text-3xl font-bold text-teal-800 mb-2"&gt;¡Cirugía Segura Exitosa!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="final-score-text" class="text-xl text-gray-600 mb-6 font-medium"&gt;&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-gray-50 p-6 rounded-xl mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-gray-700 mb-4 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>🏆 Ranking de Quirófano</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ul id="ranking-list" class="space-y-2 text-left text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col md:flex-row gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="location.reload()"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-xl transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Volver a operar</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="alert('¡Gracias por cuidar la seguridad del paciente!')"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded-xl transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Salir</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const questions = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "¿Cuál es el momento correcto para realizar la pausa de seguridad (Time-out)?", a: ["Antes de la inducción anestésica", "Inmediatamente antes de la incisión cutánea", "Al finalizar la cirugía"], c: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "¿Cuánto tiempo debe durar idealmente el lavado de manos quirúrgico?", a: ["Entre 30 y 60 segundos", "Entre 2 y 6 minutos", "Mínimo 10 minutos"], c: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "En la zona estéril, ¿qué parte de la bata se considera NO estéril?", a: ["El pecho", "Los puños", "La espalda"], c: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "¿Quién es el responsable de confirmar la identidad del paciente?", a: ["Solo el cirujano", "Solo la enfermera", "Todo el equipo quirúrgico"], c: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "¿Cuál es la función principal de los indicadores químicos en una caja de instrumental?", a: ["Asegurar que el instrumental esté afilado", "Confirmar que el paquete se expuso al proceso de esterilización", "Garantizar que no hay bacterias"], c: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "Si se cae una pinza al suelo durante la cirugía, ¿qué debe hacerse?", a: ["Limpiarla con alcohol y usarla", "Notificar y solicitar un reemplazo estéril", "Recogerla y dejarla en la mesa"], c: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "Antes de cerrar la cavidad, ¿qué recuento es obligatorio realizar?", a: ["Solo de gasas", "Solo de instrumental", "Gasas, compresas e instrumental"], c: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "¿Qué color de bolsa se utiliza generalmente para residuos biosanitarios infecciosos?", a: ["Bolsa Roja", "Bolsa Negra", "Bolsa Verde"], c: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "El vello del paciente en el sitio quirúrgico debe:", a: ["Rasurarse con hoja de afeitar siempre", "No retirarse, o usarse solo cortadora eléctrica si es necesario", "Retirarse la noche anterior"], c: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ q: "¿Qué significa el término 'Asepsia'?", a: ["Presencia de microorganismos", "Ausencia de microorganismos que causan enfermedad", "Uso de desinfectantes en piel"], c: 1 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentQuestion = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let score = 100;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let playerName = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const screenStart = document.getElementById('screen-start');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const screenQuiz = document.getElementById('screen-quiz');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const screenResult = document.getElementById('screen-result');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>playerName = document.getElementById('player-name').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (playerName === "") {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Por favor, ingresa tu nombre para entrar a pabellón.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>screenStart.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>screenQuiz.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateEmoji() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const emojiEl = document.getElementById('status-emoji');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (score &gt;= 110) emojiEl.innerText = "😎";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (score &gt;= 90) emojiEl.innerText = "😊";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (score &gt;= 70) emojiEl.innerText = "😐";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else emojiEl.innerText = "😟";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const q = questions[currentQuestion];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('question-count').innerText = `${currentQuestion + 1}/${questions.length}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('question-text').innerText = q.q;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('options-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>q.a.forEach((option, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.className = "w-full p-4 border-2 border-blue-100 rounded-xl hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all font-medium text-gray-700";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.innerText = option;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.onclick = () =&gt; checkAnswer(index);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkAnswer(index) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (index === questions[currentQuestion].c) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>score += 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>score -= 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('score-display').innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateEmoji();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentQuestion++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentQuestion &lt; questions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>finishGame();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function finishGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>screenQuiz.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>screenResult.classList.remove('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const finalStatusText = document.getElementById('final-status-text');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const finalEmoji = document.getElementById('final-emoji');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (score &gt;= 80) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>finalStatusText.innerText = "¡Bien hecho, Cirugía Segura!";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>finalEmoji.innerText = "🏆";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>finalStatusText.innerText = "Desempeño Regular: Necesitas repasar protocolos";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>finalEmoji.innerText = "📚";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('final-score-text').innerText = `${playerName}, tu puntaje final es de ${score} puntos.`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveRanking();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>displayRanking();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveRanking() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let ranking = JSON.parse(localStorage.getItem('quirofanoRanking')) || [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ranking.push({ name: playerName, points: score });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ranking.sort((a, b) =&gt; b.points - a.points);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ranking = ranking.slice(0, 5); // Guardar solo top 5</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem('quirofanoRanking', JSON.stringify(ranking));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function displayRanking() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rankingList = document.getElementById('ranking-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ranking = JSON.parse(localStorage.getItem('quirofanoRanking')) || [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rankingList.innerHTML = ranking.map((entry, idx) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li class="flex justify-between border-b border-gray-200 py-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;&lt;strong&gt;${idx + 1}.&lt;/strong&gt; ${entry.name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-bold text-teal-600"&gt;${entry.points} pts&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
